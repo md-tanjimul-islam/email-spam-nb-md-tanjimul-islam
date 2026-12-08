@@ -1,28 +1,28 @@
 # Email Spam Classifier (Naive Bayes)
 
-A coursework text-classification project that classifies emails as **ham (`0`)** or **spam (`1`)** and compares Multinomial, Bernoulli, and Gaussian Naive Bayes.
+A coursework text-classification project that classifies emails as **ham (0)** or **spam (1)** and compares Multinomial, Bernoulli, and Gaussian Naive Bayes.
 
 - **Author:** Md Tanjimul Islam
-- **Notebook:** [`email_spam_classifier.ipynb`](email_spam_classifier.ipynb)
-- **Summary:** [`summary.md`](summary.md)
+- **Notebook:** [email_spam_classifier.ipynb](email_spam_classifier.ipynb)
+- **Summary:** [summary.md](summary.md)
 
 *Coursework project only — do not connect to a live inbox or use as a production email filter.*
 
 ## Dataset & Attribution
-- **Kaggle:** [Emails for spam or ham classification (SpamAssassin)](https://www.kaggle.com/datasets/bayes2003/emails-for-spam-or-ham-classification-spamassassin) (`email_text.csv`)
+- **Kaggle:** [Emails for spam or ham classification (SpamAssassin)](https://www.kaggle.com/datasets/bayes2003/emails-for-spam-or-ham-classification-spamassassin) (email_text.csv)
 - **Original source:** [Apache SpamAssassin Public Mail Corpus](https://spamassassin.apache.org/old/publiccorpus/) (Apache 2.0)
 - **Size:** 5,640 emails (4,072 ham, 1,568 spam — 27.8% spam) collected in 2002–2005.
-- **Note:** `email_text.csv` is not uploaded to this repository to respect original sender copyright.
+- **Note:** email_text.csv is not uploaded to this repository to respect original sender copyright.
 
 ## Methods
-- **Inspection & EDA:** Missing, empty, duplicate, and label checks + 5 readable plots (class balance, character length, word count, top 10 words per class, and average `escapenumber`/`http`/unique words).
-- **Preprocessing:** Lowercasing, digits → `escapenumber`, removing symbols, removing stopwords while keeping negations (`no`, `not`, `never`, `nor`), and stratified 80/20 split (`random_state=42`) **before** fitting vectorizers inside scikit-learn `Pipeline`s.
+- **Inspection & EDA:** Missing, empty, duplicate, and label checks + 5 readable plots (class balance, character length, word count, top 10 words per class, and average escapenumber/http/unique words).
+- **Preprocessing:** Lowercasing, digits → escapenumber, removing symbols, removing stopwords while keeping negations (no, not, never, nor), and stratified 80/20 split (random_state=42) **before** fitting vectorizers inside scikit-learn Pipelines.
 - **Experiments:**
-  - **A:** `CountVectorizer` + `MultinomialNB`
-  - **B:** `TfidfVectorizer` + `MultinomialNB`
-  - **C:** `CountVectorizer(binary=True)` + `BernoulliNB`
-  - **D:** 9 hand-made numeric email features + `GaussianNB`
-- **Prediction Demo:** `predict_email()` cleans and predicts new text with the fitted pipeline, tested on 2 hypothetical emails (spam & ham) plus empty and unknown-word edge cases.
+  - **A:** CountVectorizer + MultinomialNB
+  - **B:** TfidfVectorizer + MultinomialNB
+  - **C:** CountVectorizer(binary=True) + BernoulliNB
+  - **D:** 9 hand-made numeric email features + GaussianNB
+- **Prediction Demo:** predict_email() cleans and predicts new text with the fitted pipeline, tested on 2 hypothetical emails (spam & ham) plus empty and unknown-word edge cases.
 
 ## Test Results (1,128 Untouched Emails)
 
@@ -40,5 +40,5 @@ git clone https://github.com/md-tanjimul-islam/email-spam-nb-md-tanjimul-islam.g
 cd email-spam-nb-md-tanjimul-islam
 pip install -r requirements.txt
 ```
-1. Download `email_text.csv` from the Kaggle link above and place it in the project folder (or inside `data/`).
-2. Open and run all cells in `email_spam_classifier.ipynb`.
+1. Download email_text.csv from the Kaggle link above and place it in the project folder (or inside data/).
+2. Open and run all cells in email_spam_classifier.ipynb.
