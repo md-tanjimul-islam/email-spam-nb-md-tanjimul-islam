@@ -1,29 +1,32 @@
-# Email Spam Classifier – Project Summary
+# Email Spam Classifier — One-Page Summary
 
-**Md Tanjimul Islam · MLB2 Project 3 · Naive Bayes text classification**
+**Author:** Md Tanjimul Islam | **Project:** MLB2 Project 3 (Naive Bayes)
 
-**Problem.** Decide from an email's body text alone whether it is spam (1) or a legitimate "ham" email (0), and compare how three kinds of Naive Bayes behave on different representations of the same text.
+**Problem:** Build a binary classifier that reads an email body and predicts whether it is **ham (0)** or **spam (1)**, comparing Multinomial, Bernoulli, and Gaussian Naive Bayes.
 
-**Dataset.** SpamAssassin emails, `email_text.csv` from Kaggle (Apache SpamAssassin Public Mail Corpus, 2002–2005, Apache 2.0). It has 5,640 emails, 4,072 ham and 1,568 spam (27.8%). There were no missing or empty texts and no exact duplicates. Three extra copies that differed only in spacing were removed, so 5,637 emails were used. No labels conflicted. The text came already lowercased, with numbers replaced by `escapenumber` and most punctuation removed.
+**Dataset:** `email_text.csv` from Kaggle (Apache SpamAssassin Public Mail Corpus, 2002–2005, Apache 2.0). It has 5,640 labelled emails (4,072 ham, 1,568 spam — 27.8% spam) with no missing values or conflicting labels. Dropping 3 repeated spam copies that differed only in spacing left 5,637 emails. The text came pre-cleaned (all lowercase, numbers replaced by `escapenumber`, no subject line).
 
-**Preprocessing.** Lowercasing and number replacement are kept as safety steps for new messages. Glued placeholders are split off, contractions are expanded (`don't` → `do not`), and non-letter symbols are removed. The text is tokenised and stopwords are dropped, but negation words (`no`, `not`, `never`…) are kept. The data is split 80/20 with stratification (`random_state=42`) *before* any vectorizer is fitted. Each vectorizer sits inside a scikit-learn `Pipeline`. Smoothing (`alpha`) and vocabulary size were tuned with 5-fold CV on the training set only.
+**Preprocessing:** Safety lowercasing, number-to-`escapenumber` replacement, expanding negations (`won't`, `can't`, `n't`), removing messy symbols, tokenizing, and removing stopwords while keeping negation words (`no`, `not`, `never`, etc.). Data was split 80/20 with stratification (`random_state=42`) **before** fitting any vectorizer inside scikit-learn `Pipeline`s to prevent leakage.
 
-**Models.** A: counts + MultinomialNB · B: TF-IDF + MultinomialNB · C: binary presence + BernoulliNB · D: ten numeric features (length, unique-word ratio, stopword ratio, number/link counts…, log-transformed) + GaussianNB.
+**Models:**
+- **A:** `CountVectorizer` + `MultinomialNB`
+- **B:** `TfidfVectorizer` + `MultinomialNB`
+- **C:** `CountVectorizer(binary=True)` + `BernoulliNB`
+- **D:** 10 hand-made numeric email features (`log1p`-transformed counts) + `GaussianNB`
 
-**Best result.** The model was chosen by training CV F1: **TF-IDF + MultinomialNB (B)**.
+**Best Result:** Chosen by 5-fold training CV F1 (**0.959**): **Model B (TF-IDF + MultinomialNB)**.
 
-| Test set (1,128 emails) | Accuracy | Precision (spam) | Recall (spam) | F1 (spam) | ROC-AUC | PR-AUC |
+| Model (1,128 test emails) | Accuracy | Precision | Recall | F1 (spam) | ROC-AUC | PR-AUC |
 |---|---|---|---|---|---|---|
-| Always-ham baseline | 0.723 | 0.000 | 0.000 | 0.000 | 0.500 | 0.278 |
-| A Count + MNB | 0.975 | 0.973 | 0.936 | 0.954 | 0.989 | 0.976 |
-| **B TF-IDF + MNB** | **0.973** | **0.970** | **0.930** | **0.949** | **0.998** | **0.994** |
-| C Binary + BNB | 0.964 | 0.986 | 0.882 | 0.931 | 0.995 | 0.983 |
-| D Numeric + GNB | 0.699 | 0.429 | 0.262 | 0.325 | 0.666 | 0.411 |
+| Baseline (always ham) | 0.723 | 0.000 | 0.000 | 0.000 | 0.500 | 0.278 |
+| A: Count + MultinomialNB | 0.975 | 0.973 | 0.936 | 0.954 | 0.989 | 0.976 |
+| **B: TF-IDF + MultinomialNB** | **0.973** | **0.970** | **0.930** | **0.949** | **0.998** | **0.994** |
+| C: Binary + BernoulliNB | 0.964 | 0.986 | 0.882 | 0.931 | 0.995 | 0.983 |
+| D: Numeric + GaussianNB | 0.699 | 0.429 | 0.262 | 0.325 | 0.666 | 0.411 |
 
-**Three findings**
+**Three Key Findings:**
+1. **Words beat message shape:** All three bag-of-words models reached 0.93–0.95 F1, while GaussianNB on length and count features dropped below the always-ham baseline (0.325 F1) because those features overlap heavily between classes.
+2. **Representations shift error types:** Counts and TF-IDF performed almost identically at the 0.5 cutoff, though TF-IDF ranked probabilities better. BernoulliNB had the fewest false alarms (4 FPs) but missed more spam (37 FNs).
+3. **Most mistakes are missed spam:** Model B had 22 false negatives (mostly plain-text sales or MIME notices) and 9 false positives (legitimate promotional or account renewal emails).
 
-1. **Word content matters far more than message shape.** The three bag-of-words models reach F1 0.93–0.95. GaussianNB on length and count features does worse than always guessing ham, because those features overlap heavily between classes and are strongly correlated with each other.
-2. **The representation changes the kind of mistakes.** Counts and TF-IDF are almost tied on hard predictions, but TF-IDF ranks emails better. BernoulliNB makes the fewest false alarms (4) but misses the most spam (37).
-3. **Errors are mostly missed spam.** Model B had 22 false negatives and 9 false positives. Missed spam was often plain-text product pitches or MIME-formatted notices, while false alarms were mostly genuine marketing or account renewal emails. EDA also shows strong source bias (mailing-list terms dominate ham).
-
-**One limitation.** The corpus is 20 years old and its ham comes mostly from technical mailing lists. These scores therefore reflect this dataset only and say nothing reliable about filtering modern email. The project is a coursework exercise, not a production spam filter.
+**Main Limitation:** The corpus is from 2002–2005 and most ham comes from technical mailing lists, so these scores reflect an older research dataset and should not be treated as a real-world spam filter.
