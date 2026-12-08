@@ -1,0 +1,13 @@
+# dataset must not be published (copyright of the original senders)
+data/
+*.csv
+
+# local environment
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+
+# course brief stays local
+*.pdf
+!summary.pdf
