@@ -42,7 +42,7 @@ Binary text classification on the email body:
    | C | `CountVectorizer(binary=True)` presence | `BernoulliNB` |
    | D | 10 hand-made numeric features (length, unique-word ratio, stopword ratio, number/link counts, …), log-transformed | `GaussianNB` |
 
-   Smoothing `alpha` and vocabulary size were tuned with 5-fold stratified cross-validation **on the training set only**.
+   Smoothing `alpha` was checked with 5-fold cross-validation **on the training set only**.
 6. **Evaluation:** accuracy, precision, recall, F1 for the spam class, confusion matrices, ROC-AUC, PR-AUC, ROC and precision-recall curves, a majority-class baseline, and error analysis.
 7. **Prediction demo:** a function that cleans a new message the same way and classifies it with the fitted pipeline. It is tested on two hypothetical emails and on edge cases (empty input, unknown words).
 
@@ -53,7 +53,7 @@ Binary text classification on the email body:
 | Always-ham baseline | 0.723 | 0.000 | 0.000 | 0.000 | 0.500 | 0.278 |
 | A: Count + MultinomialNB | 0.975 | 0.973 | 0.936 | 0.954 | 0.989 | 0.976 |
 | **B: TF-IDF + MultinomialNB** | **0.973** | **0.970** | **0.930** | **0.949** | **0.998** | **0.994** |
-| C: Binary + BernoulliNB | 0.960 | 0.986 | 0.869 | 0.924 | 0.992 | 0.980 |
+| C: Binary + BernoulliNB | 0.964 | 0.986 | 0.882 | 0.931 | 0.995 | 0.983 |
 | D: Numeric features + GaussianNB | 0.699 | 0.429 | 0.262 | 0.325 | 0.666 | 0.411 |
 
 The final model, **B (TF-IDF + MultinomialNB)**, was chosen by training cross-validation F1, not by the test set. A and B are practically tied at the default threshold, and B ranks emails noticeably better. GaussianNB on numeric features performs poorly: length and count features overlap heavily between classes and break the independence assumption. The notebook discusses the error types, source bias and other limitations in detail.

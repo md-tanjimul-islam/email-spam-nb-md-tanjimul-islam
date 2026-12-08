@@ -17,13 +17,13 @@
 | Always-ham baseline | 0.723 | 0.000 | 0.000 | 0.000 | 0.500 | 0.278 |
 | A Count + MNB | 0.975 | 0.973 | 0.936 | 0.954 | 0.989 | 0.976 |
 | **B TF-IDF + MNB** | **0.973** | **0.970** | **0.930** | **0.949** | **0.998** | **0.994** |
-| C Binary + BNB | 0.960 | 0.986 | 0.869 | 0.924 | 0.992 | 0.980 |
+| C Binary + BNB | 0.964 | 0.986 | 0.882 | 0.931 | 0.995 | 0.983 |
 | D Numeric + GNB | 0.699 | 0.429 | 0.262 | 0.325 | 0.666 | 0.411 |
 
 **Three findings**
 
-1. **Word content matters far more than message shape.** The three bag-of-words models reach F1 0.92–0.95. GaussianNB on length and count features does worse than always guessing ham, because those features overlap heavily between classes and are strongly correlated with each other.
-2. **The representation changes the kind of mistakes.** Counts and TF-IDF are almost tied on hard predictions, but TF-IDF ranks emails better. BernoulliNB makes the fewest false alarms (4) but misses the most spam (41).
-3. **Errors are mostly missed spam.** Model B had 22 false negatives and 9 false positives. Missed spam was often non-English, deliberately broken-up text, or newsletter-style. False alarms were mostly genuine marketing emails. The strongest word signals (HTML font leftovers for spam, open-source project names for ham) show that the model partly learns where emails came from.
+1. **Word content matters far more than message shape.** The three bag-of-words models reach F1 0.93–0.95. GaussianNB on length and count features does worse than always guessing ham, because those features overlap heavily between classes and are strongly correlated with each other.
+2. **The representation changes the kind of mistakes.** Counts and TF-IDF are almost tied on hard predictions, but TF-IDF ranks emails better. BernoulliNB makes the fewest false alarms (4) but misses the most spam (37).
+3. **Errors are mostly missed spam.** Model B had 22 false negatives and 9 false positives. Missed spam was often plain-text product pitches or MIME-formatted notices, while false alarms were mostly genuine marketing or account renewal emails. EDA also shows strong source bias (mailing-list terms dominate ham).
 
 **One limitation.** The corpus is 20 years old and its ham comes mostly from technical mailing lists. These scores therefore reflect this dataset only and say nothing reliable about filtering modern email. The project is a coursework exercise, not a production spam filter.
