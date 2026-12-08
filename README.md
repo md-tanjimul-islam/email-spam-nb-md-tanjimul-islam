@@ -12,7 +12,6 @@ A coursework text-classification project that classifies emails as **ham (0)** o
 - **Kaggle:** [Emails for spam or ham classification (SpamAssassin)](https://www.kaggle.com/datasets/bayes2003/emails-for-spam-or-ham-classification-spamassassin) (email_text.csv)
 - **Original source:** [Apache SpamAssassin Public Mail Corpus](https://spamassassin.apache.org/old/publiccorpus/) (Apache 2.0)
 - **Size:** 5,640 emails (4,072 ham, 1,568 spam — 27.8% spam) collected in 2002–2005.
-- **Note:** email_text.csv is not uploaded to this repository to respect original sender copyright.
 
 ## Methods
 - **Inspection & EDA:** Missing, empty, duplicate, and label checks + 5 readable plots (class balance, character length, word count, top 10 words per class, and average escapenumber/http/unique words).
